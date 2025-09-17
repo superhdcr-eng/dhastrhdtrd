@@ -1,0 +1,101 @@
+<html>
+    <head>
+        <title>WEB SAYA</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <did class="container">
+        <!--NAVIGATION BAR-->
+        <div class="container-navbar">
+           <ul class="ul-navbar">
+            <li class="li-navbar">
+                <a href="#" class="a-navbar">GAME 1</a>
+            </li>
+            <li class="li-navbar">
+                <a href="game2.html" class="a-navbar">GAME 2</a>
+            </li>
+            <li class="li-navbar">
+                <a href="game3.html" class="a-navbar">GAME 3</a>
+            </li>
+           </ul>
+        </div>
+        <!--NAVIGATION BAR SELESAI-->
+
+        <!--CONTENT 1-->
+        <p>---</p>
+
+  <div id="board"></div>
+
+  <div id="status">Giliran: X</div>
+  <button id="reset" onclick="resetGame()">Reset Game</button>
+
+  <script>
+    const board = document.getElementById("board");
+    const statusText = document.getElementById("status");
+    let currentPlayer = "X";
+    let cells = Array(9).fill(null);
+    let gameOver = false;
+
+    // Buat 9 sel
+    for (let i = 0; i < 9; i++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.dataset.index = i;
+      cell.addEventListener("click", handleClick);
+      board.appendChild(cell);
+    }
+
+    function handleClick(e) {
+      const index = e.target.dataset.index;
+      if (cells[index] || gameOver) return;
+
+      cells[index] = currentPlayer;
+      e.target.textContent = currentPlayer;
+
+      if (checkWinner()) {
+        statusText.textContent = `🎉 Pemain ${currentPlayer} menang!`;
+        gameOver = true;
+        return;
+      }
+
+      if (cells.every(cell => cell)) {
+        statusText.textContent = "⚖️ Seri!";
+        gameOver = true;
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      statusText.textContent = `Giliran: ${currentPlayer}`;
+    }
+
+    function checkWinner() {
+      const winPatterns = [
+        [0,1,2],[3,4,5],[6,7,8], // Horizontal
+        [0,3,6],[1,4,7],[2,5,8], // Vertikal
+        [0,4,8],[2,4,6]          // Diagonal
+      ];
+
+      return winPatterns.some(pattern => {
+        const [a, b, c] = pattern;
+        return cells[a] && cells[a] === cells[b] && cells[a] === cells[c];
+      });
+    }
+
+    function resetGame() {
+      cells = Array(9).fill(null);
+      currentPlayer = "X";
+      gameOver = false;
+      statusText.textContent = "Giliran: X";
+      document.querySelectorAll(".cell").forEach(cell => cell.textContent = "");
+    }
+  </script>
+        <!--CONTENT 1 END-->
+
+        <!--FOOTER-->
+        <div class="container-footer">
+            <h1 class="h1-footer">WEB GAME SMK MUH 16</h1>
+        </div>
+        <!--FOOTER END-->
+        </div>
+    </body>
+</html>
